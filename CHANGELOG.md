@@ -19,6 +19,10 @@ All notable changes to this project will be documented in this file.
   `kBottomNavigationBarHeight` (both 56). Names and units are unchanged, and
   the OS text scale is still respected.
 
+### Fixed
+- `CoreTextField`: helper and error text sit flush with the field's left edge, and
+  textarea lines get the same vertical padding as a single-line field.
+
 ### Deprecated
 - `ScreenUtilWrapper` now only returns `child`; its other parameters are ignored
   and it no longer initializes ScreenUtil.

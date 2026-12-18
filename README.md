@@ -22,25 +22,18 @@ A comprehensive Flutter core package providing theme management, network handlin
 
 ## Getting Started
 
-Add the reviewed GitHub source to your `pubspec.yaml`:
+Add the package from pub.dev:
+
+```bash
+flutter pub add flutter_corekit
+```
+
+or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_corekit:
-    git:
-      url: https://github.com/antsf/flutter_corekit.git
-      ref: fix/independent-review-20260930
+  flutter_corekit: ^3.2.0
 ```
-
-The branch above carries the **3.1.1 release preparation** while its PR is open.
-For a reproducible app setup, replace the branch with the full commit SHA shown
-in the PR and commit the application's `pubspec.lock`. After the PR is merged
-and `v3.1.1` is actually tagged, that tag may be used instead. Do not assume the
-version bump means the tag or a pub.dev publication already exists.
-
-For OMS/PH apps that want routing and Riverpod as well, use
-`antsf_flutter_starter`: its GitHub release-preparation dependency pins this
-corekit source to a reviewed commit. See `RELEASE_NOTES.md` for release scope.
 
 Import everything from one place:
 
@@ -50,10 +43,9 @@ import 'package:flutter_corekit/flutter_corekit.dart';
 
 ## Usage
 
-### Accessible widgets (unreleased source feature)
+### Accessible widgets
 
-The `feat/accessible-core-widgets` and `feat/bottom-sheet-inline-header`
-branches added the widgets below; they are merged into `main`.
+Added in 3.2.0:
 
 | Family | Public API |
 |---|---|

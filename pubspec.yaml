@@ -1,6 +1,6 @@
 name: flutter_corekit
 description: A comprehensive Flutter core package providing theme management, network handling, secure storage, and UI extensions for Indonesian Flutter apps.
-version: 3.1.1
+version: 3.2.0
 homepage: https://github.com/antsf/flutter_corekit
 repository: https://github.com/antsf/flutter_corekit
 issue_tracker: https://github.com/antsf/flutter_corekit/issues
@@ -34,7 +34,7 @@ dependencies:
 
   # Utilities
   intl: ^0.20.2
-  logger: ^2.0.2+1
+  logger: ^2.4.0
   uuid: ^4.5.1
   timeago: ^3.7.0
 

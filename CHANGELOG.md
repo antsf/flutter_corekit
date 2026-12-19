@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-## Unreleased — accessible widgets
+## 3.2.0 — 2026-12-18 — accessible widgets
 
 ### Added
 - Theme-driven CoreButton, CoreTextField/CorePasswordField, CoreIconButton,
@@ -77,23 +77,11 @@ All notable changes to this project will be documented in this file.
   flutter_screenutil's `.w`/`.h`, which throw `LateInitializationError` in a
   widget test that never configured it.
 
-### Verification and delivery
-- 655 package tests and 545 OMS consumer tests passed; both analyzers clean.
-- Independent source review found no blocking implementation findings.
-- Source delivered on `feat/accessible-core-widgets` through a PR; consumers
-  should pin its full commit SHA. No new package version, tag or pub.dev release.
-- Physical testing remains paused. Full Flutter 3.27 runtime/dependency
-  verification was not executed; the known newer hint API was removed.
-- Latest branch `feat/bottom-sheet-inline-header`: full package suite
-  **663 passed, zero skipped**, analyzer clean.
-- 2026-10-29 follow-up (drag handle fix, context/spacing extension migration,
-  `CoreTextField.showClearButton`): full package suite **682 passed, zero
-  skipped**, analyzer clean. Committed directly to `main` per explicit user
-  instruction; no new package version, tag or pub.dev release.
-- 2026-10-29 follow-up 2 (fit-to-content sheets, 36dp compact drag handle and
-  matching handle reserve): full package suite **684 passed, zero skipped**,
-  analyzer clean. Committed directly to `main` per explicit user instruction;
-  no new package version, tag or pub.dev release.
+### Dependencies
+- `logger` lower bound raised to `^2.4.0`: the package uses
+  `DateTimeFormat`, which older `logger` 2.x releases do not have.
+
+---
 
 ## 3.1.1 — 2026-10-01
 

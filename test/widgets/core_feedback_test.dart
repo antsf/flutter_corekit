@@ -90,7 +90,9 @@ void main() {
     await host(
         tester,
         const CoreSnackbar(
-            title: 'Memuat', isLoading: true, iconWidget: SizedBox(key: marker)),
+            title: 'Memuat',
+            isLoading: true,
+            iconWidget: SizedBox(key: marker)),
         reduced: false);
     expect(find.byKey(marker), findsNothing);
     expect(find.byType(CircularProgressIndicator), findsOneWidget);

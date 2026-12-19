@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_corekit/src/widgets/core_notice.dart';
-import 'package:flutter_corekit/src/widgets/core_snackbar.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_notice.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_snackbar.dart';
 
 Future<void> host(WidgetTester tester, Widget child,
     {double scale = 1, bool reduced = false}) async {

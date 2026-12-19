@@ -11,6 +11,7 @@ class ThemeProvider extends ChangeNotifier {
   static ThemeProvider? _instance;
 
   /// `shared_preferences` key used to persist the dark-mode flag.
+  // Keeps the old package name so saved theme choices survive the rename.
   static const String themeModeKey = 'flutter_corekit.theme_mode';
 
   // Optional custom themes supplied via [configure].

@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 4.0.0 — 2026-12-19
+
+### Breaking Changes
+- **Package renamed `flutter_corekit` → `antsf_flutter_corekit`**: pub.dev rejects
+  the old name as too similar to `flutter_core_kit`. Update the dependency name and
+  change imports to `package:antsf_flutter_corekit/antsf_flutter_corekit.dart`.
+  Class names, including `FlutterCorekit`, and saved theme settings are unchanged.
+
+---
+
 ## 3.2.0 — 2026-12-18 — accessible widgets
 
 ### Added

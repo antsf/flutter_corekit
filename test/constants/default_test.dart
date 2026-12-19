@@ -1,5 +1,5 @@
 import 'package:fake_async/fake_async.dart';
-import 'package:flutter_corekit/src/constants/default.dart';
+import 'package:antsf_flutter_corekit/src/constants/default.dart';
 import 'package:test/test.dart';
 
 void main() {

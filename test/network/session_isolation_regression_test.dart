@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter_corekit/flutter_corekit.dart';
+import 'package:antsf_flutter_corekit/antsf_flutter_corekit.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class ContextAdapter implements HttpClientAdapter {

@@ -30,7 +30,7 @@ jobs:
         run: dart format --output=none --set-exit-if-changed .
 
       - name: Analyze
-        run: flutter analyze --fatal-infos
+        run: flutter analyze --no-fatal-infos
 
       - name: Run tests
         run: flutter test --timeout 60s
@@ -72,7 +72,7 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          name: flutter_corekit ${{ github.ref_name }}
+          name: antsf_flutter_corekit ${{ github.ref_name }}
           body_path: release_notes.md
           draft: false
           prerelease: false

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_corekit/src/widgets/core_search_dropdown.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_search_dropdown.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const items = [

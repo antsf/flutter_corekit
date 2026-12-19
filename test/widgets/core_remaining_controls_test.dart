@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_corekit/src/widgets/core_password_field.dart';
-import 'package:flutter_corekit/src/widgets/core_icon_button.dart';
-import 'package:flutter_corekit/src/widgets/core_choice_group.dart';
-import 'package:flutter_corekit/src/widgets/core_status_badge.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_password_field.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_icon_button.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_choice_group.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_status_badge.dart';
 
 Widget host(Widget child, {double scale = 1, bool reduced = false}) =>
     MaterialApp(

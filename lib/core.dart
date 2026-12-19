@@ -1,6 +1,6 @@
 /// Exports core functionalities, services, and UI utilities for Flutter applications.
 ///
-/// This library serves as the main entry point for the `flutter_corekit` package.
+/// This library serves as the main entry point for the `antsf_flutter_corekit` package.
 /// It provides the [FlutterCorekit] class for initializing essential services like
 /// networking and storage, and the [ScreenUtilWrapper] widget for setting up
 /// responsive UI utilities.
@@ -10,7 +10,7 @@
 /// Before using any services from this package, you must initialize [FlutterCorekit]:
 ///
 /// ```dart
-/// import 'package:flutter_corekit/flutter_corekit.dart';
+/// import 'package:antsf_flutter_corekit/antsf_flutter_corekit.dart';
 /// import 'package:flutter/material.dart';
 ///
 /// void main() async {
@@ -44,7 +44,7 @@ library;
 
 import 'package:dio/dio.dart' show Dio, Interceptor;
 import 'package:flutter/material.dart';
-import 'package:flutter_corekit/src/storage/secure_storage.dart';
+import 'package:antsf_flutter_corekit/src/storage/secure_storage.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 

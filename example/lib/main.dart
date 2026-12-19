@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_corekit/flutter_corekit.dart';
+import 'package:antsf_flutter_corekit/antsf_flutter_corekit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

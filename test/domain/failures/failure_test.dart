@@ -1,5 +1,5 @@
-import 'package:flutter_corekit/src/result/failures.dart';
-import 'package:flutter_corekit/src/result/result.dart';
+import 'package:antsf_flutter_corekit/src/result/failures.dart';
+import 'package:antsf_flutter_corekit/src/result/result.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

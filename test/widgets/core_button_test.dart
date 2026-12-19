@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_corekit/src/widgets/core_button.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_button.dart';
 
 Widget host(Widget child, {double scale = 1}) => MaterialApp(
       home: MediaQuery(

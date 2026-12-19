@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
-import 'package:flutter_corekit/flutter_corekit.dart';
+import 'package:antsf_flutter_corekit/antsf_flutter_corekit.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

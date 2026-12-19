@@ -2,7 +2,7 @@
 // actions and footer. Not exported by `widgets.dart` — package internals.
 
 import 'package:flutter/material.dart';
-import 'package:flutter_corekit/src/extensions/extensions.dart';
+import 'package:antsf_flutter_corekit/src/extensions/extensions.dart';
 
 import 'core_icon_button.dart';
 

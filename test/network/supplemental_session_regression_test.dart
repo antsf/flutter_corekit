@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter_corekit/flutter_corekit.dart';
+import 'package:antsf_flutter_corekit/antsf_flutter_corekit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logger/logger.dart';
 

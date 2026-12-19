@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_corekit/src/widgets/core_state_view.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_state_view.dart';
 
 void main() {
   for (final size in [const Size(320, 568), const Size(568, 320)]) {

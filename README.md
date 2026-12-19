@@ -1,10 +1,11 @@
-# flutter_corekit
+# antsf_flutter_corekit
 
 A comprehensive Flutter core package providing theme management, network handling, secure storage, and UI extensions optimized for Indonesian Flutter apps.
 
-> Formerly `flutter_core` (renamed in 2.0.0 — that name was taken on pub.dev).
+> Formerly `flutter_corekit` (renamed in 4.0.0) and `flutter_core` (renamed in
+> 2.0.0). Both names are unavailable on pub.dev.
 
-[![pub.dev](https://img.shields.io/pub/v/flutter_corekit.svg)](https://pub.dev/packages/flutter_corekit)
+[![pub.dev](https://img.shields.io/pub/v/antsf_flutter_corekit.svg)](https://pub.dev/packages/antsf_flutter_corekit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ## Features
@@ -25,20 +26,20 @@ A comprehensive Flutter core package providing theme management, network handlin
 Add the package from pub.dev:
 
 ```bash
-flutter pub add flutter_corekit
+flutter pub add antsf_flutter_corekit
 ```
 
 or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_corekit: ^3.2.0
+  antsf_flutter_corekit: ^4.0.0
 ```
 
 Import everything from one place:
 
 ```dart
-import 'package:flutter_corekit/flutter_corekit.dart';
+import 'package:antsf_flutter_corekit/antsf_flutter_corekit.dart';
 ```
 
 ## Usage

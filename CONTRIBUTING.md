@@ -1,4 +1,4 @@
-# Contributing to flutter_corekit
+# Contributing to antsf_flutter_corekit
 
 ## Getting Started
 
@@ -23,7 +23,7 @@
 - No commented-out code in production files — delete or use a separate branch
 - No development notes in source (`// TODO added for feature X`, emoji markers)
 - Extensions go in `lib/src/extensions/` with corresponding test in `test/extensions/`
-- New public API must be exported from `lib/flutter_corekit.dart`
+- New public API must be exported from `lib/antsf_flutter_corekit.dart`
 - Follow existing naming: snake_case files, PascalCase classes, camelCase methods
 
 ## Adding a New Extension
@@ -86,7 +86,7 @@ Tests should cover:
 
 ## Consumer app usage standard
 
-If your app depends on `flutter_corekit`, use its features maximally — a raw
+If your app depends on `antsf_flutter_corekit`, use its features maximally — a raw
 Flutter API is a defect, not a style choice, whenever this package already
 provides the equivalent:
 

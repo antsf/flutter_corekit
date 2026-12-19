@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_corekit/src/widgets/core_bottom_sheet.dart';
-import 'package:flutter_corekit/src/widgets/modal_surface_parts.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_bottom_sheet.dart';
+import 'package:antsf_flutter_corekit/src/widgets/modal_surface_parts.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Future<void> openModal(

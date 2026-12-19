@@ -1,4 +1,4 @@
-/// Exports reusable UI widgets provided by flutter_corekit.
+/// Exports reusable UI widgets provided by antsf_flutter_corekit.
 library;
 
 export 'animated_counter.dart';

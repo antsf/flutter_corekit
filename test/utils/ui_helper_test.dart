@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter_corekit/src/constants/default.dart';
-import 'package:flutter_corekit/src/extensions/ui_ext.dart';
-import 'package:flutter_corekit/src/utils/ui_helper.dart';
+import 'package:antsf_flutter_corekit/src/constants/default.dart';
+import 'package:antsf_flutter_corekit/src/extensions/ui_ext.dart';
+import 'package:antsf_flutter_corekit/src/utils/ui_helper.dart';
 
 void main() {
   // UiHelper's spacing/inset methods use flutter_screenutil's `.w`/`.h`

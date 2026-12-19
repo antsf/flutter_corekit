@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_corekit/src/widgets/core_text_field.dart';
-import 'package:flutter_corekit/src/widgets/core_password_field.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_text_field.dart';
+import 'package:antsf_flutter_corekit/src/widgets/core_password_field.dart';
 
 Widget host(Widget child, {double scale = 1, ThemeData? theme}) => MaterialApp(
       theme: theme,

@@ -8,9 +8,6 @@ import '../test_helpers.dart';
 
 void main() {
   setUpAll(() {
-    // Initialize ScreenUtil for tests
-    // Use a common screen size (e.g., iPhone 13: 390x844)
-    initScreenUtilForTests();
     setFontBuilderForTesting(setFontForTesting);
   });
 

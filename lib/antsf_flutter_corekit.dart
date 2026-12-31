@@ -50,11 +50,9 @@ export 'src/widgets/widgets.dart';
 //  - dio: DioClient takes Options/CancelToken/ProgressCallback, returns types
 //    built on Response/DioException, and exposes the raw Dio via dioInstance.
 //  - connectivity_plus: ConnectivityResult is in ConnectivityService's API.
-//  - flutter_screenutil: ScreenUtilWrapper + the .w/.h/.sp sizing extensions.
 //
 // google_fonts and intl are deliberately NOT re-exported — they're internal
 // implementation details (fonts in the default theme, locale formatting in the
 // extensions). Add them to your own pubspec if you need them directly.
 export 'package:connectivity_plus/connectivity_plus.dart';
 export 'package:dio/dio.dart';
-export 'package:flutter_screenutil/flutter_screenutil.dart';

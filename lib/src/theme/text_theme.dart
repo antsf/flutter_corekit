@@ -2,7 +2,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../constants/colors.dart';
 
@@ -43,56 +42,55 @@ class TextThemes {
 
   /// Creates a base text theme
   static TextTheme get base => TextTheme(
-        displayLarge: _fontStyleBuilder(fontSize: 57.sp, fontWeight: bold),
-        displayMedium: _fontStyleBuilder(fontSize: 45.sp, fontWeight: bold),
-        displaySmall: _fontStyleBuilder(fontSize: 36.sp, fontWeight: bold),
-        headlineLarge: _fontStyleBuilder(fontSize: 32.sp, fontWeight: semiBold),
-        headlineMedium:
-            _fontStyleBuilder(fontSize: 28.sp, fontWeight: semiBold),
-        headlineSmall: _fontStyleBuilder(fontSize: 22.sp, fontWeight: semiBold),
+        displayLarge: _fontStyleBuilder(fontSize: 57, fontWeight: bold),
+        displayMedium: _fontStyleBuilder(fontSize: 45, fontWeight: bold),
+        displaySmall: _fontStyleBuilder(fontSize: 36, fontWeight: bold),
+        headlineLarge: _fontStyleBuilder(fontSize: 32, fontWeight: semiBold),
+        headlineMedium: _fontStyleBuilder(fontSize: 28, fontWeight: semiBold),
+        headlineSmall: _fontStyleBuilder(fontSize: 22, fontWeight: semiBold),
         titleLarge: _fontStyleBuilder(
-            fontSize: 18.sp,
+            fontSize: 18,
             letterSpacing: 0,
             color: FcColors.primaryText,
             fontWeight: bold),
         titleMedium: _fontStyleBuilder(
-            fontSize: 16.sp,
+            fontSize: 16,
             letterSpacing: 0,
             fontWeight: bold,
             color: FcColors.primaryText),
         titleSmall: _fontStyleBuilder(
-          fontSize: 14.sp,
+          fontSize: 14,
           letterSpacing: 0,
           fontWeight: bold,
           color: FcColors.primaryText,
         ),
         bodyLarge: _fontStyleBuilder(
-            fontSize: 14.sp,
+            fontSize: 14,
             letterSpacing: 0,
             fontWeight: regular,
             color: FcColors.primaryText),
         bodyMedium: _fontStyleBuilder(
-            fontSize: 12.sp,
+            fontSize: 12,
             letterSpacing: 0,
             fontWeight: regular,
             color: FcColors.primaryText),
         bodySmall: _fontStyleBuilder(
-            fontSize: 10.sp,
+            fontSize: 10,
             letterSpacing: 0,
             fontWeight: medium,
             color: FcColors.secondaryText),
         labelLarge: _fontStyleBuilder(
-            fontSize: 16.sp,
+            fontSize: 16,
             letterSpacing: 0,
             fontWeight: bold,
             color: FcColors.primaryText),
         labelMedium: _fontStyleBuilder(
-            fontSize: 14.sp,
+            fontSize: 14,
             letterSpacing: 0,
             fontWeight: regular,
             color: FcColors.primaryText),
         labelSmall: _fontStyleBuilder(
-            fontSize: 12.sp,
+            fontSize: 12,
             letterSpacing: 0,
             fontWeight: medium,
             color: FcColors.primaryText),

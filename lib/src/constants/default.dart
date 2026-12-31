@@ -5,20 +5,18 @@
 library;
 
 import 'dart:typed_data';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// Default logical padding value used as a base for spacing and insets.
 ///
 /// This value is typically multiplied by factors in UI helper methods
 /// (e.g., `UiHelper.spacing(width: 1)` would use `1 * kPadding`).
-/// It represents logical pixels and might be further scaled by `ScreenUtil`
-/// depending on the specific helper method.
+/// It is in logical pixels and is never scaled to the screen size.
 const double kPadding = 16.0;
 
 /// Default logical radius value for rounded corners on elements like cards or buttons.
 ///
 /// This value represents logical pixels. UI helpers or widgets might use this
-/// directly or scale it (e.g., using `.cornerRadius` extension).
+/// directly or multiply it (e.g., using `.cornerRadius` extension).
 const double kRadius = 10.0;
 
 /// Default animation duration for standard transitions and animations.
@@ -26,15 +24,11 @@ const double kRadius = 10.0;
 /// Set to 300 milliseconds, a common duration for smooth UI animations.
 const Duration kDuration = Duration(milliseconds: 300);
 
-/// Standard height for the bottom navigation bar, adjusted by `ScreenUtil`.
-///
-/// Returns `56.h`, which means 56 logical pixels scaled vertically by `ScreenUtil`.
-double get kBottomNavigationBarHeight => 56.h;
+/// Standard height for the bottom navigation bar: 56 logical pixels.
+const double kBottomNavigationBarHeight = 56.0;
 
-/// Standard height for the AppBar, adjusted by `ScreenUtil`.
-///
-/// Returns `56.h`, which means 56 logical pixels scaled vertically by `ScreenUtil`.
-double get kAppBarHeight => 56.h;
+/// Standard height for the AppBar: 56 logical pixels.
+const double kAppBarHeight = 56.0;
 
 /// Returns a fresh `Future` that completes after [kDuration].
 ///

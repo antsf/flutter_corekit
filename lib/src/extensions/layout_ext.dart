@@ -12,7 +12,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// Extension methods for [Widget] to simplify common layout compositions.
 extension LayoutExtension on Widget {
@@ -39,14 +38,14 @@ extension LayoutExtension on Widget {
       );
 
   /// Wraps the widget in a [SizedBox] with the specified [width] and [height].
-  /// Width and height are scaled using [ScreenUtil]'s `.w` and `.h` extensions.
+  /// Width and height are in logical pixels.
   Widget sizedBox({
     double? width,
     double? height,
   }) =>
       SizedBox(
-        width: width?.w, // Scaled width
-        height: height?.h, // Scaled height
+        width: width,
+        height: height,
         child: this,
       );
 
@@ -85,7 +84,7 @@ extension LayoutExtension on Widget {
       );
 
   /// Wraps the widget in a [ConstrainedBox] with the specified constraints.
-  /// Min/max width and height are scaled using [ScreenUtil]'s `.w` and `.h` extensions.
+  /// Min/max width and height are in logical pixels.
   Widget constrainedBox({
     double? minWidth,
     double? maxWidth,
@@ -94,10 +93,10 @@ extension LayoutExtension on Widget {
   }) =>
       ConstrainedBox(
         constraints: BoxConstraints(
-          minWidth: minWidth?.w ?? 0.0, // Scaled minWidth
-          maxWidth: maxWidth?.w ?? double.infinity, // Scaled maxWidth
-          minHeight: minHeight?.h ?? 0.0, // Scaled minHeight
-          maxHeight: maxHeight?.h ?? double.infinity, // Scaled maxHeight
+          minWidth: minWidth ?? 0.0,
+          maxWidth: maxWidth ?? double.infinity,
+          minHeight: minHeight ?? 0.0,
+          maxHeight: maxHeight ?? double.infinity,
         ),
         child: this,
       );
@@ -123,7 +122,7 @@ extension LayoutExtension on Widget {
 
   /// Wraps the widget in a [ClipRRect].
   ///
-  /// [radius]: The circular radius for all corners, scaled by [ScreenUtil]'s `.r`.
+  /// [radius]: The circular radius for all corners, in logical pixels.
   ///           This is used if [borderRadius] is null. Defaults to 8.
   /// [borderRadius]: An explicit [BorderRadius]. If provided, [radius] is ignored.
   Widget clipRRect({
@@ -131,8 +130,7 @@ extension LayoutExtension on Widget {
     BorderRadius? borderRadius,
   }) =>
       ClipRRect(
-        borderRadius:
-            borderRadius ?? BorderRadius.circular(radius.r), // Scaled radius
+        borderRadius: borderRadius ?? BorderRadius.circular(radius),
         child: this,
       );
 

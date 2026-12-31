@@ -15,7 +15,6 @@ void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     ThemeProvider.reset();
-    initScreenUtilForTests();
     setFontBuilderForTesting(setFontForTesting);
     provider = ThemeProvider.instance;
   });

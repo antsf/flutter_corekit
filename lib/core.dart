@@ -2,8 +2,7 @@
 ///
 /// This library serves as the main entry point for the `antsf_flutter_corekit` package.
 /// It provides the [FlutterCorekit] class for initializing essential services like
-/// networking and storage, and the [ScreenUtilWrapper] widget for setting up
-/// responsive UI utilities.
+/// networking and storage.
 ///
 /// ## Usage
 ///
@@ -23,29 +22,11 @@
 ///   runApp(MyApp());
 /// }
 /// ```
-///
-/// Then, wrap your root widget (usually `MaterialApp`) with [ScreenUtilWrapper]
-/// to enable responsive screen sizing:
-///
-/// ```dart
-/// class MyApp extends StatelessWidget {
-///   @override
-///   Widget build(BuildContext context) {
-///     return ScreenUtilWrapper(
-///       // designSize is optional, defaults to 375x812
-///       child: MaterialApp(
-///         home: MyHomePage(),
-///       ),
-///     );
-///   }
-/// }
-/// ```
 library;
 
 import 'package:dio/dio.dart' show Dio, Interceptor;
 import 'package:flutter/material.dart';
 import 'package:antsf_flutter_corekit/src/storage/secure_storage.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 
 import 'src/network/dio_client.dart';
@@ -185,62 +166,36 @@ class _CoreServices {
   late final SecureStorage secureStorage;
 }
 
-/// A wrapper widget that initializes [ScreenUtil] for responsive UI development.
+/// Returns [child] unchanged; kept only so existing apps keep compiling.
 ///
-/// Place this widget at the root of your application, typically wrapping your [MaterialApp]
-/// or [CupertinoApp]. It enables the use of `.w`, `.h`, and `.sp` extensions on numbers
-/// for creating responsive dimensions and font sizes based on a design draft size.
-///
-/// Example:
-/// ```dart
-/// ScreenUtilWrapper(
-///   designSize: const Size(360, 690), // Your design draft size
-///   child: MaterialApp(
-///     home: HomeScreen(),
-///   ),
-/// )
-/// ```
+/// The package uses plain Flutter logical pixels, so no setup is needed. This
+/// widget does **not** initialize ScreenUtil: an app that still uses
+/// `.w`/`.h`/`.sp`/`.r` must depend on the ScreenUtil package and add its own
+/// `ScreenUtilInit`.
+@Deprecated('No longer needed: use the child directly. '
+    'Will be removed in a future major release.')
 class ScreenUtilWrapper extends StatelessWidget {
-  /// The widget below this widget in the tree, typically your main app widget.
+  /// The widget returned by [build].
   final Widget child;
 
-  /// The size of the device screen in the design draft, in logical pixels.
-  /// Defaults to `Size(375, 812)` (e.g., iPhone X/XS/11 Pro).
+  /// Ignored.
   final Size designSize;
 
-  /// Whether to adapt text size based on the screen width or the smaller of width/height.
-  /// Defaults to `true`.
+  /// Ignored.
   final bool minTextAdapt;
 
-  /// Whether to support screen splitting for foldable and large screen devices.
-  /// Defaults to `true`.
+  /// Ignored.
   final bool splitScreenMode;
 
-  /// Creates a [ScreenUtilWrapper].
-  ///
-  /// - [child]: The widget to be wrapped (required).
-  /// - [designSize]: The screen size of the design draft (defaults to 375x812).
-  /// - [minTextAdapt]: Controls text adaptation behavior (defaults to true).
-  /// - [splitScreenMode]: Enables support for split screen mode (defaults to true).
+  /// Creates a [ScreenUtilWrapper]. Every parameter except [child] is ignored.
   const ScreenUtilWrapper({
     super.key,
     required this.child,
-    this.designSize = const Size(375, 812), // Corresponds to iPhone X/XS/11 Pro
+    this.designSize = const Size(375, 812),
     this.minTextAdapt = true,
     this.splitScreenMode = true,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: designSize,
-      minTextAdapt: minTextAdapt,
-      splitScreenMode: splitScreenMode,
-      // The builder ensures that the child is built within the ScreenUtil context,
-      // making ScreenUtil available to all descendants.
-      // builder: (_, widgetChild) =>
-      //     widgetChild!, // widgetChild is the 'child' passed to ScreenUtilInit
-      child: child, // This is the 'child' property of ScreenUtilWrapper
-    );
-  }
+  Widget build(BuildContext context) => child;
 }

@@ -99,9 +99,8 @@ Button loading matches supplied HubButton.kt: centered 16px circular progress, s
   `Theme.of(context)`/`MediaQuery.of(context)` and off literal spacer
   `SizedBox`es (now `.spacingWidth`/`.spacingHeight`, `kPadding`-multiple
   num extensions) — see `CHANGELOG.md`'s `Unreleased` section for the full
-  file list. `test/flutter_test_config.dart` now initializes `ScreenUtil`
-  once per test file, since the spacing extensions call flutter_screenutil's
-  `.w`/`.h`, which throw `LateInitializationError` otherwise.
+  file list. Since 5.0.0 the spacing extensions return plain logical pixels
+  and need no test setup.
 - `CONTRIBUTING.md` documents this as a standing consumer-app contract: any
   app depending on this package should prefer its `context.*` extensions,
   spacing extensions and `Core*` widgets over the raw Flutter equivalent.

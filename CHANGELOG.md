@@ -4,6 +4,35 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## 5.0.0 — 2026-12-31
+
+### Breaking Changes
+- **`flutter_screenutil` removed**: it is no longer a dependency or re-exported,
+  so `.w`/`.h`/`.sp`/`.r`, `ScreenUtil` and `ScreenUtilInit` are not available
+  through this package.
+- **All sizes are plain logical pixels**, no longer scaled to a 375x812 design.
+  Phones in portrait change by about 0-2 dp at 16 dp; tablets and landscape
+  no longer get enlarged padding, radii and fonts. Affects `.spacing*`,
+  `.padding*`, `.radius*`, `.cornerRadius`, `UiHelper.inset*`/`radiusOn`,
+  `sizedBox()`, `constrainedBox()`, `clipRRect()`, `TextThemes`,
+  `TextStyleExtension.fontSize`, `showLoadingDialog`, `kAppBarHeight` and
+  `kBottomNavigationBarHeight` (both 56). Names and units are unchanged, and
+  the OS text scale is still respected.
+
+### Deprecated
+- `ScreenUtilWrapper` now only returns `child`; its other parameters are ignored
+  and it no longer initializes ScreenUtil.
+- `.scaled` on `EdgeInsets`, `BorderRadius` and `BoxShadow` returns the same
+  object.
+
+### Migration
+- Remove `ScreenUtilWrapper` and use its child directly.
+- Replace `16.w`/`16.h`/`16.r`/`16.sp` with `16`.
+- If you still need `.w`/`.h`/`.sp`/`.r`, add `flutter_screenutil` to your own
+  pubspec and set up your own `ScreenUtilInit`.
+
+---
+
 ## 4.0.0 — 2026-12-19
 
 ### Breaking Changes

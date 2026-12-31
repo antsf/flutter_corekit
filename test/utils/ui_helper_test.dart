@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:antsf_flutter_corekit/src/constants/default.dart';
@@ -7,25 +6,6 @@ import 'package:antsf_flutter_corekit/src/extensions/ui_ext.dart';
 import 'package:antsf_flutter_corekit/src/utils/ui_helper.dart';
 
 void main() {
-  // UiHelper's spacing/inset methods use flutter_screenutil's `.w`/`.h`
-  // extensions, which require ScreenUtil to be initialized against a real
-  // device/screen size — wrap each test in a widget that calls
-  // ScreenUtilInit first.
-  Future<void> withScreenUtil(
-    WidgetTester tester,
-    void Function() body,
-  ) async {
-    await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(360, 690),
-        builder: (context, child) {
-          body();
-          return const SizedBox.shrink();
-        },
-      ),
-    );
-  }
-
   group('UiHelper', () {
     testWidgets('defaultBoxShadow has the documented offset and blur',
         (tester) async {
@@ -65,36 +45,29 @@ void main() {
       });
     });
 
-    testWidgets('inset scales left/right by .w and top/bottom by .h',
-        (tester) async {
-      await withScreenUtil(tester, () {
-        final insets = UiHelper.inset(1, 2, 3, 4);
-        expect(insets.left, (kPadding * 1).w);
-        expect(insets.top, (kPadding * 2).h);
-        expect(insets.right, (kPadding * 3).w);
-        expect(insets.bottom, (kPadding * 4).h);
-      });
+    testWidgets('inset multiplies every side by kPadding', (tester) async {
+      final insets = UiHelper.inset(1, 2, 3, 4);
+      expect(insets.left, 16.0);
+      expect(insets.top, 32.0);
+      expect(insets.right, 48.0);
+      expect(insets.bottom, 64.0);
     });
 
     testWidgets('insetOn returns EdgeInsets.only for provided sides only',
         (tester) async {
-      await withScreenUtil(tester, () {
-        final insets = UiHelper.insetOn(left: 1, bottom: 2) as EdgeInsets;
-        expect(insets.left, (kPadding * 1).w);
-        expect(insets.bottom, (kPadding * 2).h);
-        expect(insets.right, 0.0);
-        expect(insets.top, 0.0);
-      });
+      final insets = UiHelper.insetOn(left: 1, bottom: 2) as EdgeInsets;
+      expect(insets.left, 16.0);
+      expect(insets.bottom, 32.0);
+      expect(insets.right, 0.0);
+      expect(insets.top, 0.0);
     });
 
     testWidgets('insetSymmetric applies horizontal/vertical multipliers',
         (tester) async {
-      await withScreenUtil(tester, () {
-        final insets =
-            UiHelper.insetSymmetric(horizontal: 1, vertical: 0.5) as EdgeInsets;
-        expect(insets.horizontal, (kPadding * 1).w * 2);
-        expect(insets.vertical, (kPadding * 0.5).h * 2);
-      });
+      final insets =
+          UiHelper.insetSymmetric(horizontal: 1, vertical: 0.5) as EdgeInsets;
+      expect(insets.horizontal, 32.0);
+      expect(insets.vertical, 16.0);
     });
 
     test('insetZero returns EdgeInsets.zero', () {
@@ -103,13 +76,11 @@ void main() {
 
     testWidgets('radiusOn returns BorderRadius.only for provided corners',
         (tester) async {
-      await withScreenUtil(tester, () {
-        final radius = UiHelper.radiusOn(topLeft: 5, bottomRight: 10);
-        expect(radius.topLeft, 5.0.cornerRadius);
-        expect(radius.bottomRight, 10.0.cornerRadius);
-        expect(radius.topRight, Radius.zero);
-        expect(radius.bottomLeft, Radius.zero);
-      });
+      final radius = UiHelper.radiusOn(topLeft: 5, bottomRight: 10);
+      expect(radius.topLeft, 5.0.cornerRadius);
+      expect(radius.bottomRight, 10.0.cornerRadius);
+      expect(radius.topRight, Radius.zero);
+      expect(radius.bottomLeft, Radius.zero);
     });
 
     group('visualDensity', () {

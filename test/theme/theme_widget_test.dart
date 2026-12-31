@@ -11,7 +11,6 @@ void main() {
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
-    initScreenUtilForTests();
 
     // Plain TextStyle builder instead of GoogleFonts.inter so the theme never
     // triggers a real font fetch (flaky under parallel load).

@@ -10,7 +10,7 @@ A comprehensive Flutter core package providing theme management, network handlin
 
 ## Features
 
-- **Theme Management** — light/dark mode with persistence, Material 3, custom color schemes, responsive typography (Google Fonts Inter)
+- **Theme Management** — light/dark mode with persistence, Material 3, custom color schemes, typography that follows the OS text scale (Google Fonts Inter)
 - **Network Layer** — Dio-based HTTP client with automatic retry (exponential backoff), token refresh, connectivity pre-flight, structured error hierarchy
 - **Secure Storage** — flutter_secure_storage wrapper with box namespacing, type-safe API, and `Map<String, dynamic>` support
 - **Extensions** — 20+ extension files for `DateTime`, `num`, `String`, `Color`, `Uri`, `BuildContext`, navigation, dialogs, UI layout, streams, and more
@@ -33,7 +33,7 @@ or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  antsf_flutter_corekit: ^4.0.0
+  antsf_flutter_corekit: ^5.0.0
 ```
 
 Import everything from one place:
@@ -41,6 +41,23 @@ Import everything from one place:
 ```dart
 import 'package:antsf_flutter_corekit/antsf_flutter_corekit.dart';
 ```
+
+### Migrating from 4.x to 5.0
+
+All sizes are now plain Flutter logical pixels; nothing is scaled to a 375x812
+design any more, and `flutter_screenutil` is no longer a dependency.
+
+1. Remove `ScreenUtilWrapper` and use its child directly. It still compiles, but
+   is deprecated and only returns `child`.
+2. Replace your own `16.w`, `16.h`, `16.r` and `16.sp` with `16`, and remove
+   `.scaled`.
+3. Still need `.w`/`.h`/`.sp`/`.r`? Add `flutter_screenutil` to your own
+   `pubspec.yaml`, import it, and add your own `ScreenUtilInit`. The corekit
+   wrapper no longer initializes ScreenUtil.
+
+`.spacing*`, `.padding*` (value x 16) and `.radius*`, `.cornerRadius`
+(value x 10) keep their names and units. Adapt to tablets and landscape in your
+app with breakpoints.
 
 ## Usage
 
@@ -425,7 +442,6 @@ non-idempotent request, pass `Options(extra: {'retry': true})`.
 | `dio` | HTTP client |
 | `connectivity_plus` | Network connectivity |
 | `flutter_secure_storage` | Encrypted storage (`SecureStorage`) |
-| `flutter_screenutil` | Responsive UI scaling |
 | `google_fonts` | Inter font family (internal; not re-exported) |
 | `intl` | Locale-aware formatting (internal; not re-exported) |
 | `logger` | Structured logging |

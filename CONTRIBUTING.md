@@ -108,11 +108,8 @@ provides the equivalent:
   `.radiusHorizontal`/`.cornerRadius`, and `[...].spaceBetween(...)` for list
   gaps (`widget_ext.dart`). A `SizedBox` that sizes real content — a touch
   target, an icon's fixed box, an image placeholder — is not a spacer; leave
-  those alone. These extensions call flutter_screenutil's `.w`/`.h`, which
-  throw `LateInitializationError` until `ScreenUtil` is configured once (the
-  app root normally does this via `ScreenUtilInit`; widget tests need their
-  own init — see this package's own `test/flutter_test_config.dart` and
-  `test/test_helpers.dart` for the pattern).
+  those alone. These extensions return plain logical pixels, the same on every
+  screen size, and need no setup in apps or tests.
 - **Prefer this package's `Core*` widgets over the raw Material equivalent**
   whenever one exists: `CoreButton`, `CoreIconButton`, `CoreTextField` /
   `CorePasswordField`, `CoreChoiceGroup`, `CoreDialog`, `CoreBottomSheet`,

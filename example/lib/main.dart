@@ -45,7 +45,7 @@ void main() async {
 
   await ThemeProvider.instance.loadThemeMode();
 
-  runApp(const ScreenUtilWrapper(child: MyApp()));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {

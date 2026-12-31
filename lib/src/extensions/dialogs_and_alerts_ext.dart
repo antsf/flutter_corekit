@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:antsf_flutter_corekit/src/constants/colors.dart' show FcColors;
 import 'package:antsf_flutter_corekit/src/extensions/extensions.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/date_symbol_data_local.dart' show initializeDateFormatting;
 
 /// A centralized extension on [BuildContext] for showing various
@@ -201,13 +200,13 @@ extension DialogsAndAlerts on BuildContext {
           canPop: barrierDismissible,
           child: Dialog(
             child: Padding(
-              padding: EdgeInsets.all(16.w),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const CircularProgressIndicator(),
                   if (message != null) ...[
-                    SizedBox(height: 16.h),
+                    const SizedBox(height: 16),
                     Text(message),
                   ],
                 ],

@@ -3,7 +3,6 @@ library;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants/default.dart';
 
@@ -262,39 +261,39 @@ extension BuildContextExtension on BuildContext {
 extension NumExtension on num {
   /// Returns a [SizedBox] with both width and height as multiples of [kPadding].
   Widget get spacing =>
-      SizedBox(width: (this * kPadding).w, height: (this * kPadding).h);
+      SizedBox(width: this * kPadding, height: this * kPadding);
 
   /// Returns a horizontal spacing widget.
-  Widget get spacingWidth => SizedBox(width: (this * kPadding).w);
+  Widget get spacingWidth => SizedBox(width: this * kPadding);
 
   /// Returns a vertical spacing widget.
-  Widget get spacingHeight => SizedBox(height: (this * kPadding).h);
+  Widget get spacingHeight => SizedBox(height: this * kPadding);
 
   /// Returns [EdgeInsets] with all sides as multiples of [kPadding].
-  EdgeInsets get padding => EdgeInsets.all((this * kPadding).w);
+  EdgeInsets get padding => EdgeInsets.all(this * kPadding);
 
   /// Returns [EdgeInsets] with horizontal sides as multiples of [kPadding].
   EdgeInsets get paddingHorizontal =>
-      EdgeInsets.symmetric(horizontal: (this * kPadding).w);
+      EdgeInsets.symmetric(horizontal: this * kPadding);
 
   /// Returns [EdgeInsets] with a left padding as a multiple of [kPadding].
-  EdgeInsets get paddingLeft => EdgeInsets.only(left: (this * kPadding).w);
+  EdgeInsets get paddingLeft => EdgeInsets.only(left: this * kPadding);
 
   /// Returns [EdgeInsets] with a top padding as a multiple of [kPadding].
-  EdgeInsets get paddingTop => EdgeInsets.only(top: (this * kPadding).w);
+  EdgeInsets get paddingTop => EdgeInsets.only(top: this * kPadding);
 
   /// Returns [EdgeInsets] with a right padding as a multiple of [kPadding].
-  EdgeInsets get paddingRight => EdgeInsets.only(right: (this * kPadding).w);
+  EdgeInsets get paddingRight => EdgeInsets.only(right: this * kPadding);
 
   /// Returns [EdgeInsets] with a bottom padding as a multiple of [kPadding].
-  EdgeInsets get paddingBottom => EdgeInsets.only(bottom: (this * kPadding).w);
+  EdgeInsets get paddingBottom => EdgeInsets.only(bottom: this * kPadding);
 
   /// Returns [EdgeInsets] with horizontal sides as multiples of [kPadding].
   EdgeInsets get paddingVertical =>
-      EdgeInsets.symmetric(vertical: (this * kPadding).w);
+      EdgeInsets.symmetric(vertical: this * kPadding);
 
   /// Returns a [BorderRadius] with all corners as multiples of [kRadius].
-  BorderRadius get radius => BorderRadius.circular((this * kRadius).r);
+  BorderRadius get radius => BorderRadius.circular(this * kRadius);
 
   /// Returns a [BorderRadius.horizontal] with all corners as multiples of [kRadius].
   BorderRadius get radiusHorizontal =>
@@ -307,40 +306,35 @@ extension NumExtension on num {
   BorderRadius get radiusBottom => BorderRadius.vertical(bottom: cornerRadius);
 
   /// Returns a [Radius] as a multiple of [kRadius].
-  Radius get cornerRadius => Radius.circular((this * kRadius).r);
+  Radius get cornerRadius => Radius.circular(this * kRadius);
 }
 
 /// --- EdgeInsets Extensions ---
-/// (Scaling)
-/// Extension methods for [EdgeInsets] to provide scaling.
+/// (Deprecated scaling)
+/// Deprecated no-op scaling extension for [EdgeInsets].
 extension EdgeInsetsScaleExtension on EdgeInsets {
-  /// Returns a scaled [EdgeInsets] using [ScreenUtil].
-  EdgeInsets get scaled =>
-      copyWith(left: left.w, right: right.w, top: top.h, bottom: bottom.h);
+  /// Returns this [EdgeInsets] unchanged.
+  @Deprecated('Sizes are no longer scaled to the screen; remove `.scaled`. '
+      'Will be removed in a future major release.')
+  EdgeInsets get scaled => this;
 }
 
 /// --- BorderRadius Extensions ---
-/// (Scaling)
-/// Extension methods for [BorderRadius] to provide scaling.
+/// (Deprecated scaling)
+/// Deprecated no-op scaling extension for [BorderRadius].
 extension BorderRadiusScaleExtension on BorderRadius {
-  /// Returns a scaled [BorderRadius] using [ScreenUtil].
-  BorderRadius get scaled => BorderRadius.only(
-        topLeft: Radius.circular(topLeft.x.r),
-        topRight: Radius.circular(topRight.x.r),
-        bottomLeft: Radius.circular(bottomLeft.x.r),
-        bottomRight: Radius.circular(bottomRight.x.r),
-      );
+  /// Returns this [BorderRadius] unchanged.
+  @Deprecated('Sizes are no longer scaled to the screen; remove `.scaled`. '
+      'Will be removed in a future major release.')
+  BorderRadius get scaled => this;
 }
 
 /// --- BoxShadow Extensions ---
-/// (Scaling)
-/// Extension methods for [BoxShadow] to provide scaling.
+/// (Deprecated scaling)
+/// Deprecated no-op scaling extension for [BoxShadow].
 extension BoxShadowExtension on BoxShadow {
-  /// Returns a scaled [BoxShadow] using [ScreenUtil].
-  BoxShadow get scaled => BoxShadow(
-        color: color,
-        offset: Offset(offset.dx.w, offset.dy.h),
-        blurRadius: blurRadius.r,
-        spreadRadius: spreadRadius.r,
-      );
+  /// Returns this [BoxShadow] unchanged.
+  @Deprecated('Sizes are no longer scaled to the screen; remove `.scaled`. '
+      'Will be removed in a future major release.')
+  BoxShadow get scaled => this;
 }

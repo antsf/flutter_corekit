@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants/default.dart'; // kPadding
 import '../extensions/ui_ext.dart'; // .cornerRadius extension
@@ -41,9 +40,6 @@ class UiHelper {
     assert(width == null || width >= 0, 'Width must be non-negative');
     assert(height == null || height >= 0, 'Height must be non-negative');
     // Uses kPadding as a base unit for spacing.
-    // The final dimension is not scaled by ScreenUtil here, assuming kPadding
-    // is a logical unit and the context where spacing is used will handle scaling if needed,
-    // or kPadding itself is designed to be used in a scaled manner.
     return SizedBox(
       width: kPadding * (width ?? 0),
       height: kPadding * (height ?? 0),
@@ -52,8 +48,7 @@ class UiHelper {
 
   /// Creates an [EdgeInsetsGeometry] with customizable insets for all sides.
   ///
-  /// Each inset value is multiplied by `kPadding` and then scaled by ScreenUtil
-  /// (`.w` for horizontal, `.h` for vertical).
+  /// Each inset value is multiplied by `kPadding`.
   ///
   /// [left]: Multiplier for `kPadding` for the left inset.
   /// [top]: Multiplier for `kPadding` for the top inset.
@@ -63,22 +58,22 @@ class UiHelper {
   static EdgeInsets inset(
       double left, double top, double right, double bottom) {
     return EdgeInsets.fromLTRB(
-      (kPadding * left).w,
-      (kPadding * top).h,
-      (kPadding * right).w,
-      (kPadding * bottom).h,
+      kPadding * left,
+      kPadding * top,
+      kPadding * right,
+      kPadding * bottom,
     );
   }
 
   /// Creates an [EdgeInsetsGeometry] with customizable insets for specific sides.
   ///
   /// Null values for sides will result in zero inset for that side.
-  /// Each provided inset value is multiplied by `kPadding` and then scaled by ScreenUtil.
+  /// Each provided inset value is multiplied by `kPadding`.
   ///
   /// Example:
   /// ```dart
   /// UiHelper.insetOn(left: 1, bottom: 2)
-  /// // EdgeInsets.only(left: (kPadding * 1).w, bottom: (kPadding * 2).h)
+  /// // EdgeInsets.only(left: kPadding * 1, bottom: kPadding * 2)
   /// ```
   ///
   /// [left]: Multiplier for `kPadding` for the left inset.
@@ -89,16 +84,16 @@ class UiHelper {
   static EdgeInsetsGeometry insetOn(
       {double? left, double? top, double? right, double? bottom}) {
     return EdgeInsets.only(
-      left: (kPadding * (left ?? 0)).w,
-      top: (kPadding * (top ?? 0)).h,
-      right: (kPadding * (right ?? 0)).w,
-      bottom: (kPadding * (bottom ?? 0)).h,
+      left: kPadding * (left ?? 0),
+      top: kPadding * (top ?? 0),
+      right: kPadding * (right ?? 0),
+      bottom: kPadding * (bottom ?? 0),
     );
   }
 
   /// Creates an [EdgeInsetsGeometry] with symmetric horizontal and vertical insets.
   ///
-  /// Each inset value is multiplied by `kPadding` and then scaled by ScreenUtil.
+  /// Each inset value is multiplied by `kPadding`.
   ///
   /// [horizontal]: Multiplier for `kPadding` for horizontal (left and right) insets.
   /// [vertical]: Multiplier for `kPadding` for vertical (top and bottom) insets.
@@ -106,8 +101,8 @@ class UiHelper {
   static EdgeInsetsGeometry insetSymmetric(
       {double? horizontal, double? vertical}) {
     return EdgeInsets.symmetric(
-      horizontal: (kPadding * (horizontal ?? 0)).w,
-      vertical: (kPadding * (vertical ?? 0)).h,
+      horizontal: kPadding * (horizontal ?? 0),
+      vertical: kPadding * (vertical ?? 0),
     );
   }
 

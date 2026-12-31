@@ -1,178 +1,6 @@
+import 'package:antsf_flutter_corekit/src/extensions/layout_ext.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-// --- MOCK EXTENSIONS FOR TEST ENVIRONMENT ---
-// Since flutter_screenutil cannot be imported here, we mock its functionality
-// to allow the extensions under test to compile and run without runtime errors
-// on .w, .h, and .r. For structural testing, we simply return the original value.
-extension MockNum on num {
-  double get w => toDouble();
-  double get h => toDouble();
-  double get r => toDouble();
-}
-
-// --- EXTENSIONS UNDER TEST (Copied for self-containment) ---
-
-/// Extension methods for [Widget] to simplify common layout compositions.
-extension LayoutExtension on Widget {
-  /// Wraps the widget in a [Center] widget.
-  Widget center() => Center(child: this);
-
-  /// Wraps the widget in an [Align] widget with the specified [alignment].
-  Widget align(AlignmentGeometry alignment) => Align(
-        alignment: alignment,
-        child: this,
-      );
-
-  /// Wraps the widget in a [Padding] widget with the specified [padding].
-  Widget padding(EdgeInsetsGeometry padding) => Padding(
-        padding: padding,
-        child: this,
-      );
-
-  /// Wraps the widget in a [Container] widget with the specified [margin].
-  Widget margin(EdgeInsetsGeometry margin) => Container(
-        margin: margin,
-        child: this,
-      );
-
-  /// Wraps the widget in a [SizedBox] with the specified [width] and [height].
-  Widget sizedBox({
-    double? width,
-    double? height,
-  }) =>
-      SizedBox(
-        width: width?.w,
-        height: height?.h,
-        child: this,
-      );
-
-  /// Wraps the widget in an [Expanded] widget with the specified [flex] factor.
-  Widget expanded({int flex = 1}) => Expanded(
-        flex: flex,
-        child: this,
-      );
-
-  /// Wraps the widget in a [Flexible] widget with the specified [flex] factor and [fit].
-  Widget flexible({int flex = 1, FlexFit fit = FlexFit.loose}) => Flexible(
-        flex: flex,
-        fit: fit,
-        child: this,
-      );
-
-  /// Wraps the widget in an [AspectRatio] widget with the specified [aspectRatio].
-  Widget aspectRatio(double aspectRatio) => AspectRatio(
-        aspectRatio: aspectRatio,
-        child: this,
-      );
-
-  /// Wraps the widget in an [AspectRatio] widget with the specified [aspectRatio].
-  Widget fittedBox({
-    Key? key,
-    BoxFit fit = BoxFit.contain,
-    AlignmentGeometry alignment = Alignment.center,
-    Clip clipBehavior = Clip.none,
-  }) =>
-      FittedBox(
-        key: key,
-        fit: fit,
-        alignment: alignment,
-        clipBehavior: clipBehavior,
-        child: this,
-      );
-
-  /// Wraps the widget in a [ConstrainedBox] with the specified constraints.
-  Widget constrainedBox({
-    double? minWidth,
-    double? maxWidth,
-    double? minHeight,
-    double? maxHeight,
-  }) =>
-      ConstrainedBox(
-        constraints: BoxConstraints(
-          minWidth: minWidth?.w ?? 0.0,
-          maxWidth: maxWidth?.w ?? double.infinity,
-          minHeight: minHeight?.h ?? 0.0,
-          maxHeight: maxHeight?.h ?? double.infinity,
-        ),
-        child: this,
-      );
-
-  /// Wraps the widget in a [FractionallySizedBox] with the specified factors.
-  Widget fractionallySizedBox({
-    double? widthFactor,
-    double? heightFactor,
-    AlignmentGeometry alignment = Alignment.center,
-  }) =>
-      FractionallySizedBox(
-        widthFactor: widthFactor,
-        heightFactor: heightFactor,
-        alignment: alignment,
-        child: this,
-      );
-
-  /// Wraps the widget in an [IntrinsicHeight] widget.
-  Widget intrinsicHeight() => IntrinsicHeight(child: this);
-
-  /// Wraps the widget in an [IntrinsicWidth] widget.
-  Widget intrinsicWidth() => IntrinsicWidth(child: this);
-
-  /// Wraps the widget in a [ClipRRect].
-  Widget clipRRect({
-    double radius = 8.0,
-    BorderRadius? borderRadius,
-  }) =>
-      ClipRRect(
-        borderRadius: borderRadius ?? BorderRadius.circular(radius.r),
-        child: this,
-      );
-
-  /// Wraps the widget in a [ClipOval].
-  Widget clipOval() => ClipOval(child: this);
-
-  /// Wraps the widget in a [ClipPath] using the provided [path].
-  Widget clipPath(Path path) => ClipPath(
-        clipper: _PathClipper(path),
-        child: this,
-      );
-
-  /// Wraps the widget in a [Transform.scale] widget.
-  Widget transformScale(double scale) => Transform.scale(
-        scale: scale,
-        child: this,
-      );
-
-  /// Wraps the widget in a [Transform.rotate] widget.
-  /// [angle] is in radians.
-  Widget transformRotate(double angle) => Transform.rotate(
-        angle: angle,
-        child: this,
-      );
-
-  /// Wraps the widget in a [Transform.translate] widget.
-  Widget transformTranslate(Offset offset) => Transform.translate(
-        offset: offset,
-        child: this,
-      );
-}
-
-/// A custom [CustomClipper] that uses a predefined [Path] to clip its child.
-class _PathClipper extends CustomClipper<Path> {
-  /// The path to be used for clipping.
-  final Path path;
-
-  /// Creates a [_PathClipper] with the given [path].
-  _PathClipper(this.path);
-
-  @override
-  Path getClip(Size size) => path;
-
-  @override
-  bool shouldReclip(covariant _PathClipper oldClipper) =>
-      oldClipper.path != path;
-}
-
-// --- UNIT TESTS ---
 
 void main() {
   const Key childKey = ValueKey('child_widget');
@@ -222,11 +50,10 @@ void main() {
     });
 
     testWidgets(
-        'sizedBox() wraps the widget in SizedBox with correct dimensions (unscaled check)',
+        'sizedBox() wraps the widget in SizedBox with the exact dimensions given',
         (WidgetTester tester) async {
       await tester.pumpWidget(child.sizedBox(width: 50, height: 100));
       final wrapper = getWrapper<SizedBox>(tester);
-      // We expect the mocked .w and .h to return the original values.
       expect(wrapper.width, 50.0);
       expect(wrapper.height, 100.0);
       expect(wrapper.child, child);
@@ -280,11 +107,18 @@ void main() {
         minHeight: 25,
       ));
       final wrapper = getWrapper<ConstrainedBox>(tester);
-      // We check against the unscaled values due to the mock extension
       expect(wrapper.constraints.minWidth, 50.0);
       expect(wrapper.constraints.maxWidth, 150.0);
       expect(wrapper.constraints.minHeight, 25.0);
+      expect(wrapper.constraints.maxHeight, double.infinity);
       expect(wrapper.child, child);
+    });
+
+    testWidgets('constrainedBox() without arguments is unconstrained',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(child.constrainedBox());
+      final wrapper = getWrapper<ConstrainedBox>(tester);
+      expect(wrapper.constraints, const BoxConstraints());
     });
 
     testWidgets('fractionallySizedBox() wraps the widget correctly',
@@ -315,7 +149,6 @@ void main() {
         (WidgetTester tester) async {
       await tester.pumpWidget(child.clipRRect());
       final wrapper = getWrapper<ClipRRect>(tester);
-      // Due to the mock extension, 8.0.r is 8.0.
       expect(wrapper.borderRadius, BorderRadius.circular(8.0));
       expect(wrapper.child, child);
     });
@@ -341,9 +174,7 @@ void main() {
       await tester.pumpWidget(child.clipPath(path));
       final wrapper = getWrapper<ClipPath>(tester);
       expect(wrapper.child, child);
-      expect(wrapper.clipper, isA<_PathClipper>());
-      // Casting the clipper to check the path property
-      expect((wrapper.clipper as _PathClipper).path, path);
+      expect(wrapper.clipper!.getClip(Size.zero), same(path));
     });
 
     testWidgets('transformScale() wraps the widget in Transform.scale',

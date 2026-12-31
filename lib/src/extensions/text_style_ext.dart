@@ -1,5 +1,5 @@
 /// Provides extension methods on [TextStyle] to simplify common text styling
-/// modifications and apply responsive font sizing.
+/// modifications and set the font size.
 ///
 /// These extensions allow for a fluent interface when customizing text styles.
 ///
@@ -13,7 +13,6 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// Extension methods for [TextStyle] to enable fluent style modifications.
 extension TextStyleExtension on TextStyle {
@@ -33,8 +32,9 @@ extension TextStyleExtension on TextStyle {
   TextStyle get strikethrough =>
       copyWith(decoration: TextDecoration.lineThrough);
 
-  /// Returns a new [TextStyle] with the specified font [value] scaled by [ScreenUtil.sp].
-  TextStyle fontSize(double value) => copyWith(fontSize: value.sp);
+  /// Returns a new [TextStyle] with the specified font size [value] in logical
+  /// pixels. The OS text scale still applies when the text is rendered.
+  TextStyle fontSize(double value) => copyWith(fontSize: value);
 
   /// Returns a new [TextStyle] with the specified line [value] (line spacing).
   TextStyle withLineHeight(double value) => copyWith(height: value);
